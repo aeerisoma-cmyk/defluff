@@ -1,21 +1,22 @@
 # DeFluff 🧹
 
-**Paste a messy AI reply, get clean valid JSON.** A single-page web app that strips the fluff from LLM output — prose, ```` ```json ```` fences, single quotes, trailing commas, `True`/`None`, comments, truncated objects — and hands you back JSON that actually parses.
+**An X-ray for AI replies.** Paste any ChatGPT, Claude or Gemini answer and DeFluff shows you what is really inside it. It also cleans broken JSON.
 
 Everything runs **entirely in your browser**. No server, no uploads, no tracking.
 
 **Live demo:** https://aeerisoma-cmyk.github.io/defluff/
 
-## What it fixes
+## AI reply X-ray
 
-- Prose before and after the JSON ("Sure! Here is your data: ...")
-- ```` ```json ```` code fences
-- Single-quoted strings
-- Trailing commas
-- Python/JS literals: `True`, `False`, `None`, `NaN`, `undefined`
-- `//` and `/* */` comments
-- Unquoted keys
-- Replies cut off mid-object (closes what was left open)
+- **Fluff score.** Every sentence is marked Answer, Filler ("Great question!"), Hedge ("it's worth noting that it might..."), Repeat or Sales talk. You see "67% of this reply is fluff" and get a one-click **short version** with only the answer sentences.
+- **Check this before you trust it.** Lists what AIs tend to make up, each tagged HIGH, MEDIUM or LOW: percentages, money, big numbers, years and dates, version numbers, word-for-word quotes, citations like "Smith et al. (2019)", "studies show" with no source, links (deep links and links to one exact file are flagged high), superlatives and absolutes.
+- **Do-list and code.** Numbered steps become a checklist. Code blocks get their own copy box.
+
+**Honest limit:** this uses rules and patterns, not an AI. It cannot tell you what is true. It tells you what to verify, and it will sometimes mislabel a sentence.
+
+## JSON cleaner
+
+Second tab. Fixes prose around the JSON, ```` ```json ```` fences, single quotes, trailing commas, `True`/`None`/`NaN`/`undefined`, `//` and `/* */` comments, unquoted keys, and replies cut off mid-object. If the text has no JSON in it, it says so and offers the X-ray tab.
 
 ## Run it locally
 
@@ -31,13 +32,14 @@ open index.html        # or just double-click it
 
 | File | What it does |
 | --- | --- |
-| `defluff.js` | The repair engine (browser port of the Python `ai_toolkit.defluff`) |
-| `app.js` | UI wiring: run, copy, sample, compact mode |
+| `xray.js`, `xray.css` | The X-ray engine and its page (tabs, sentence map, check list) |
+| `defluff.js` | The JSON repair engine (browser port of the Python `ai_toolkit.defluff`) |
+| `app.js` | JSON tab wiring: run, copy, sample, compact mode |
 | `index.html`, `style.css` | The page |
 
 ## Python version
 
-DeFluff started life as a Python CLI in
+The JSON cleaner started as a Python CLI in
 [ai-dev-toolkit](https://github.com/aeerisoma-cmyk/ai-dev-toolkit):
 
 ```bash
@@ -45,7 +47,7 @@ python -m ai_toolkit.defluff reply.txt
 cat reply.txt | python -m ai_toolkit.defluff - --compact
 ```
 
-This repo is its standalone web interface.
+This repo is its standalone web interface, now with the X-ray.
 
 ## License
 
