@@ -136,8 +136,8 @@
           add('Citation', m[0], s, 'high', 'Author and year. AIs often invent citations. Search for the real paper.');
       if ((m = AUTH.exec(sNoUrl)))
         add('Vague authority', m[0], s, hasSource ? 'medium' : 'high', hasSource ? 'Names a source nearby. Check it.' : 'Says "experts / studies" but names none. Ask which ones.');
-      for (const r = re(/\bthe (most|best|biggest|fastest|largest|safest|greatest|only)\b[^.,;:]{0,40}/i); (m = r.exec(sNoUrl));)
-        add('Superlative', m[0].trim(), s, hasSource ? 'low' : 'medium', 'Claims to be number one. Needs a source.');
+      for (const r = re(/\bthe (most|best|biggest|fastest|largest|safest|greatest|only)\b[^.,;:]*/i); (m = r.exec(sNoUrl));)
+        add('Superlative', m[0].trim().split(/\s+/).slice(0, 7).join(' '), s, hasSource ? 'low' : 'medium', 'Claims to be number one. Needs a source.');
       for (const r = re(/\b(always|never|guaranteed|100\s?%|proven|impossible|every single|no one|everyone knows)\b/i); (m = r.exec(sNoUrl));)
         add('Absolute', m[0], s, 'low', 'Absolute words are rarely fully true. Check for exceptions.');
     });
