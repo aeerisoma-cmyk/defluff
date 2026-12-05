@@ -2,6 +2,9 @@ const input = document.getElementById('input');
 const output = document.getElementById('output');
 const status = document.getElementById('status');
 const compact = document.getElementById('compact');
+const extraStyle = document.createElement('style');
+extraStyle.textContent = '.output.notice{color:#f5c16c;font-family:Inter,system-ui,sans-serif;font-size:1rem}.status.warn{color:#f5c16c}';
+document.head.appendChild(extraStyle);
 
 const SAMPLE = `Sure! Here's the data you asked for:
 
@@ -36,10 +39,20 @@ function run() {
     status.textContent = 'valid JSON ✓';
     status.className = 'status ok';
   } catch (e) {
-    output.textContent = e.message;
-    output.className = 'output error';
-    status.textContent = 'not repairable';
-    status.className = 'status err';
+    if (/no JSON object or array found/.test(e.message)) {
+      output.textContent = 'No JSON found in this reply.\n\n' +
+        'DeFluff cleans up JSON data (anything shaped like { ... } or [ ... ]) hidden inside an AI reply. ' +
+        'Your text is plain prose, so there is nothing to extract.\n\n' +
+        'To see it work, click "Load sample". Or ask your AI: "Answer only as JSON", then paste that reply here.';
+      output.className = 'output notice';
+      status.textContent = 'no JSON found';
+      status.className = 'status warn';
+    } else {
+      output.textContent = 'Found something that looks like JSON, but it is too broken to repair.\n\n(' + e.message + ')';
+      output.className = 'output error';
+      status.textContent = 'not repairable';
+      status.className = 'status err';
+    }
   }
 }
 
@@ -80,3 +93,4 @@ document.getElementById('copy-btn').addEventListener('click', async () => {
     status.className = 'status ok';
   }
 });
+
