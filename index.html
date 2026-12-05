@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DeFluff — clean JSON from messy AI replies</title>
+  <title>DeFluff: X-ray for AI replies</title>
   <meta name="description" content="Paste a messy AI reply, get clean valid JSON. Runs entirely in your browser.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="xray.css?v=1">
 </head>
 <body>
   <div class="glow glow-a"></div>
@@ -27,12 +28,11 @@
 
   <main>
     <section class="hero">
-      <h1>AI replies are messy.<br><span class="accent">Your JSON shouldn't be.</span></h1>
+      <h1>Look inside any AI reply.<br><span class="accent">See the fluff. Catch the made-up bits.</span></h1>
       <p class="sub">
-        Paste any LLM reply below. DeFluff strips the prose and the
-        <code>```json</code> fences, fixes single quotes, trailing commas,
-        <code>True</code>/<code>None</code>, comments and cut-off output —
-        and gives you clean, valid JSON. Everything runs in your browser.
+        Paste any ChatGPT, Claude or Gemini answer. DeFluff marks the filler, hedging and repeats,
+        gives you the short version, and lists every number, date, link, quote and "studies show"
+        you should verify before you trust it. It also cleans broken JSON. Everything runs in your browser.
       </p>
     </section>
 
@@ -106,6 +106,8 @@ cat reply.txt | python -m ai_toolkit.defluff - --compact</pre>
 
   <script src="defluff.js?v=2"></script>
   <script src="app.js?v=2"></script>
+  <script src="xray.js?v=1"></script>
 </body>
 </html>
+
 
