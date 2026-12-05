@@ -56,7 +56,11 @@ function run() {
   }
 }
 
-document.getElementById('defluff-btn').addEventListener('click', run);
+document.getElementById('defluff-btn').addEventListener('click', () => {
+  run();
+  // On phones the result pane sits below the button: bring it into view.
+  output.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
 compact.addEventListener('change', () => { if (!output.classList.contains('empty')) run(); });
 input.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') run();
